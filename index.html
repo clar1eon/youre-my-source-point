@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For my player two</title>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- 1. Note that shows before the site -->
+  <div id="intro">
+    <div class="paper note">
+      <p>hiiii, i wanted this to be a little surprise hehe. i have a coding final soon where i have to make a website with html + css + js so this also counts as an exercise lol. i hope you enjoy it<br>i love you darling <3</p>
+      <button id="openBtn">open meeee!!!</button>
+    </div>
+  </div>
+
+  <main id="site" hidden>
+<aside class="scrap scrap-left">
+  <p><span id="days" class="big"></span><br>days since we met<br>
+  <span id="clock"></span><br>29 august 2026</p>
+</aside>
+
+<aside class="scrap tape">
+  <p>a reminder</p>
+  <div class="reels"><span></span><span></span></div>
+  <button id="voiceBtn">play</button>
+  <audio id="voice" src="assets/voice.m4a"></audio>
+</aside>
+
+<aside class="scrap scrap-right">
+  <p><span class="big">≈3,030 km</span><br>jakarta ♡ ha noi<br></p>
+  <div id="map" style="height:180px"></div>
+</aside>
+    <header>
+      <h1>for my player two</h1>
+      <p>crazy gamer reference i know.</p>
+      <p> i hope this makes your day a bit better when you need it <3</p>
+    </header>
+
+    <section class="paper tilt-left" style="text-align:center">
+  <img id="cover" alt="" style="width:220px;height:220px;object-fit:cover">
+  <h2 id="title"></h2>
+  <p id="desc"></p>
+  <button id="prevBtn">previous</button>
+  <button id="musicBtn">pause music</button>
+  <button id="nextBtn">next</button>
+  </section>
+
+    <!-- 3. Unfolding letter -->
+   <section class="paper tilt-right">
+  <h2>a letter for you</h2>
+
+  <div id="letter" class="fold">
+    <div>
+      <div class="stationery">
+        <p class="date">jakarta, 29 december 2026</p>
+<p>hi darling, it’s 5am right now as i write this and I think it’s pretty evident that i fucked up my sleep schedule but it’s honestly kind of impressive that it took this long.</p>
+<p>falling for someone through a screen sounds a bit stupid, i know. (actually through reddit is even more stupid i think) no mutual friends, no bumping into each other or getting to know each other through the same classes. we just keep showing up because we want to. i think that's pretty heartwarming.</p>
+<p>i don’t know if you remember this, but you promised you'd tell me if anything happened to you, even if you lost all your limbs. i still expect your first words to the doctors to be "open discord.com"</p>
+<p>but you should remember that i think. you remember everything and it’s still kinda creepy but cute at the same time to think about. you scolded me for having a third "fun drink" once when i forgot i'd told you about the other two. you questioned whether my plants were real (i mentioned killing my ikea plants once). you even went out and bought measuring tape just to prove your height. that was very sweet</p>
+<p>i think i'm very very in love with you</p>
+<p>i'll settle for your voice on my phone for now and your super cute laugh. but pls hurry up and see me bc i want to see if the measuring tape was lying (what who said that)</p>
+<p class="sign">yours,<br>may ♡</p>
+      </div>
+    </div>
+  </div>
+
+  <button id="letterBtn" aria-expanded="false">open me</button>
+</section>
+
+    <!-- 4. Quiz -->
+   <section class="paper tilt-left">
+  <h2>persuasion check (whoa bg3 reference): how well do you know me?</h2>
+  <div class="quiz-row">
+    <div>
+      <p id="question"></p>
+      <div id="answers"></div>
+    </div>
+    <img id="qImage" alt="">
+  </div>
+  <p id="feedback" aria-live="polite"></p>
+  <button id="backBtn" hidden>go back</button>
+</section>
+  </main>
+
+  <audio id="music" src="assets/song1.mp3"></audio>
+  <script src="script.js"></script>
+</body>
+</html>

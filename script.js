@@ -287,3 +287,75 @@ $("missBtn").addEventListener("click", () => {
   burstHearts();
   unlock("you miss me");
 });
+
+// Chalk drawing on the background
+const board = document.createElement("canvas");
+board.id = "chalkboard";
+document.body.appendChild(board);
+const chalk = board.getContext("2d");
+
+const tools = document.createElement("div");
+tools.id = "chalk-tools";
+tools.innerHTML = '<button id="chalkBtn" aria-pressed="false">chalk</button> <button id="wipeBtn">wipe</button>';
+$("site").appendChild(tools);
+
+// Match the page size, keeping what's already drawn
+function sizeBoard() {
+  const width = Math.max(board.width, document.documentElement.clientWidth);
+  const height = Math.max(board.height, document.body.offsetHeight);
+  if (width === board.width && height === board.height) return;
+
+  const copy = document.createElement("canvas");
+  copy.width = board.width;
+  copy.height = board.height;
+  if (board.width && board.height) copy.getContext("2d").drawImage(board, 0, 0);
+
+  board.width = width;
+  board.height = height;
+  if (copy.width && copy.height) chalk.drawImage(copy, 0, 0);
+}
+new ResizeObserver(sizeBoard).observe(document.body);
+
+let last = null;
+
+// Lots of tiny random dots give the grainy chalk look
+function scribble(from, to) {
+  const distance = Math.hypot(to.x - from.x, to.y - from.y);
+  chalk.fillStyle = "rgba(255, 255, 255, 0.6)";
+  for (let step = 0; step <= distance; step += 2) {
+    const t = distance ? step / distance : 0;
+    for (let i = 0; i < 6; i++) {
+      chalk.fillRect(
+        from.x + (to.x - from.x) * t + Math.random() * 6 - 3,
+        from.y + (to.y - from.y) * t + Math.random() * 6 - 3,
+        1.5, 1.5
+      );
+    }
+  }
+}
+
+document.addEventListener("pointerdown", (e) => {
+  // don't draw on top of the cards or buttons
+  if (e.target.closest(".paper, .scrap, .miss, button, #intro, #dim")) return;
+  if (e.pointerType === "touch" && !document.body.classList.contains("chalking")) return;
+  e.preventDefault();
+  last = { x: e.pageX, y: e.pageY };
+  scribble(last, last);
+});
+
+document.addEventListener("pointermove", (e) => {
+  if (!last) return;
+  const next = { x: e.pageX, y: e.pageY };
+  scribble(last, next);
+  last = next;
+});
+
+document.addEventListener("pointerup", () => { last = null; });
+document.addEventListener("pointercancel", () => { last = null; });
+
+$("chalkBtn").addEventListener("click", () => {
+  const on = document.body.classList.toggle("chalking");
+  $("chalkBtn").textContent = on ? "done" : "chalk";
+  $("chalkBtn").setAttribute("aria-pressed", on);
+});
+$("wipeBtn").addEventListener("click", () => chalk.clearRect(0, 0, board.width, board.height));

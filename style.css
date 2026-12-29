@@ -521,3 +521,7 @@ a { color: var(--berry); }
   z-index: 20;
 }
 .chalking { touch-action: none; cursor: crosshair; user-select: none; }
+
+/* tighter header lines, with room for the cat */
+header p { margin: 4px 0; }
+header { margin-bottom: 72px; }

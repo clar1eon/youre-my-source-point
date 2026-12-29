@@ -165,24 +165,3 @@ $("voice").addEventListener("pause", () => {
   $("voiceBtn").textContent = "play";
   $("voiceBtn").parentElement.classList.remove("playing");
 });
-
-@media (max-width: 600px) {
-  body { padding: 12px; overflow-x: hidden; }
-  h1 { font-size: 1.7rem; }
-  h2 { font-size: 1.25rem; }
-
-  .paper { margin: 32px auto; padding: 24px 16px; }
-  .tilt-left, .tilt-right { transform: none; }
-
-  button { padding: 8px 12px; margin: 4px 0; }
-  img { max-width: 100%; }
-  #cover { height: auto !important; aspect-ratio: 1; }
-
-  .stationery { padding: 24px 12px 24px 40px; font-size: 1.3rem; }
-  .stationery {
-    background:
-      linear-gradient(90deg, transparent 28px, #e8a0a8 28px 30px, transparent 30px),
-      repeating-linear-gradient(#fffdf5 0 31px, #c9d8e6 31px 32px);
-  }
-  #letter > div { padding: 0 6px; }
-}

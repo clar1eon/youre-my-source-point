@@ -54,7 +54,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && $("letter").classList.contains("open")) setLetter(false);
 });
 
-// Edit these! "correct" is the position of the right answer starting at 0
+// Edit these! "correct" is the position of the right answer, starting at 0
 const questions = [
   { img: "assets/q1.jpg", q: "What's my comfort food?", options: ["Ube Matcha", "You", "Pumpkin Soup"], correct: 1 },
   { img: "assets/q2.jpg", q: "In DOS2, who's most likely to kill the entire party?", options: ["Me", "You", "Apeopothoposis"], correct: 2 },
@@ -291,11 +291,13 @@ $("missBtn").addEventListener("click", () => {
 // Chalk drawing on the background
 const board = document.createElement("canvas");
 board.id = "chalkboard";
+board.style.cssText = "position:absolute; top:0; left:0; z-index:-1; pointer-events:none;";
 document.body.appendChild(board);
 const chalk = board.getContext("2d");
 
 const tools = document.createElement("div");
 tools.id = "chalk-tools";
+tools.style.cssText = "position:fixed; right:12px; bottom:12px; z-index:20;";
 tools.innerHTML = '<button id="chalkBtn" aria-pressed="false">chalk</button> <button id="wipeBtn">wipe</button>';
 $("site").appendChild(tools);
 

@@ -249,3 +249,4 @@ a { color: var(--berry); }
   }
   #letter > div { padding: 0 6px; }
 }
+.paper:has(#letter) { max-width: 720px; }

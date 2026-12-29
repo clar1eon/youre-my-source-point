@@ -250,3 +250,258 @@ a { color: var(--berry); }
   #letter > div { padding: 0 6px; }
 }
 .paper:has(#letter) { max-width: 720px; }
+
+/* focus mode for the open letter */
+#dim {
+  position: fixed;
+  inset: 0;
+  z-index: 1100; /* above the map, which goes up to 1000 */
+  background: rgba(10, 8, 14, 0.75);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s, visibility 0.6s;
+}
+#dim.show { opacity: 1; visibility: visible; }
+
+.paper:has(#letter) { transition: transform 0.6s; scroll-margin-top: 24px; }
+.paper.focused { z-index: 1101; transform: scale(1.02); }
+
+@media (min-width: 860px) {
+  .paper.focused { transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #dim, .paper:has(#letter) { transition: none; }
+}
+
+/* scrapbook */
+.scrapbook { width: 230px; background: #e9d3ad; transform: rotate(-3deg); }
+.scrapbook p { margin: 0 0 8px; }
+
+@media (min-width: 1100px) {
+  .scrapbook { position: absolute; right: calc(50% - 650px); top: 830px; }
+}
+
+#book {
+  width: min(440px, 92vw);
+  padding: 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #FFFFFF;
+}
+#book::backdrop { background: rgba(10, 8, 14, 0.75); }
+#book[open] { animation: unfold 0.7s ease-out; }
+@keyframes unfold {
+  from { transform: perspective(900px) rotateY(-80deg) scale(0.6); opacity: 0; }
+}
+#pages {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  background: var(--paper);
+}
+#pages figure {
+  flex: 0 0 100%;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+  scroll-snap-align: center;
+}
+#pages img { width: 100%; height: min(420px, 55vh); object-fit: contain; }
+#pages figcaption { font: 1.5rem Caveat, cursive; }
+.book-nav { display: flex; justify-content: space-between; margin-top: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  #book[open] { animation: none; }
+  #pages { scroll-behavior: auto; }
+}
+
+/* source orb sticker */
+.miss { margin: 32px auto; text-align: center; }
+
+#missBtn {
+  display: block;
+  margin: 0 auto 8px;
+  padding: 0;
+  background: none;
+  transform: rotate(-6deg);
+  transition: transform 0.2s;
+}
+#missBtn img {
+  display: block;
+  width: 110px;
+  filter:
+    drop-shadow(3px 0 0 white) drop-shadow(-3px 0 0 white)
+    drop-shadow(0 3px 0 white) drop-shadow(0 -3px 0 white)
+    drop-shadow(3px 5px 3px rgba(0, 0, 0, 0.35));
+}
+#missBtn:hover { transform: rotate(3deg) scale(1.08); }
+#missBtn:active { transform: scale(0.95); }
+#missBtn:disabled { opacity: 0.6; cursor: default; }
+
+#missStatus {
+  display: inline-block;
+  margin: 0;
+  padding: 2px 10px;
+  font-size: 1rem;
+  background: var(--paper);
+  border-radius: 4px;
+}
+
+/* wide screens: place the orb above the distance card */
+@media (min-width: 1100px) {
+  .miss {
+    position: absolute;
+    top: 200px;
+    right: calc(50% - 590px);
+    width: 230px;
+    margin: 0;
+  }
+}
+
+/* grid pages inside the scrapbook */
+#pages {
+  background-color: #fbf7ee;
+  background-image:
+    linear-gradient(#c9d8e6 1px, transparent 1px),
+    linear-gradient(90deg, #c9d8e6 1px, transparent 1px);
+  background-size: 22px 22px;
+  /* shadow down the left edge, like a book spine */
+  box-shadow: inset 18px 0 18px -14px rgba(0, 0, 0, 0.35);
+}
+
+/* each picture looks like a taped-in polaroid */
+#pages figure {
+  position: relative;
+  flex: 0 0 calc(100% - 48px);
+  margin: 28px 24px;
+  padding: 12px 12px 8px;
+  background: white;
+  box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.25);
+  transform: rotate(-2deg);
+}
+#pages figure:nth-child(even) { transform: rotate(2deg); }
+
+/* washi tape */
+#pages figure::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: calc(50% - 45px);
+  width: 90px;
+  height: 24px;
+  background: var(--tape);
+  transform: rotate(-4deg);
+}
+
+#prevBtn, #musicBtn, #nextBtn {
+  width: 52px;
+  height: 52px;
+  margin: 4px 8px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 0; /* hides the words, screen readers still get them */
+  vertical-align: middle;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+}
+#musicBtn { width: 64px; height: 64px; }
+
+#prevBtn::before, #musicBtn::before, #nextBtn::before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: auto;
+  background: white;
+  mask: var(--icon) center / contain no-repeat;
+}
+#prevBtn { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 4h3v16H5zM20 4v16L9 12z'/%3E%3C/svg%3E"); }
+#nextBtn { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 4h3v16h-3zM4 4l11 8-11 8z'/%3E%3C/svg%3E"); }
+#musicBtn { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4l13 8-13 8z'/%3E%3C/svg%3E"); }
+#musicBtn.on { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 4h4v16H6zM14 4h4v16h-4z'/%3E%3C/svg%3E"); }
+
+#prevBtn:active, #musicBtn:active, #nextBtn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* polaroids sized to fit inside the card */
+.scrapbook #pages figure {
+  flex: 0 0 calc(100% - 24px);
+  margin: 20px 12px;
+  padding: 8px;
+}
+.scrapbook #pages img { height: 170px; object-fit: cover; }
+.scrapbook .book-nav { margin-top: 8px; }
+
+/* scrapbook beside the quiz */
+.quiz-and-book {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  margin: 48px auto;
+}
+.quiz-and-book .paper {
+  flex: 0 1 560px;
+  min-width: 0;
+  margin: 0;
+}
+.quiz-and-book .scrapbook {
+  position: static;
+  flex: 0 0 250px;
+  width: 250px;
+  margin: 0;
+}
+
+/* bigger scrapbook, tilted the other way */
+.quiz-and-book .scrapbook {
+  flex-basis: 300px;
+  width: 300px;
+  max-width: 100%;
+  transform: rotate(3deg);
+}
+.quiz-and-book .scrapbook #pages img { height: 220px; }
+
+/* more space between the quiz and scrapbook */
+.quiz-and-book { gap: 80px; }
+
+/* achievement banner */
+#achievement {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  z-index: 1200;
+  width: max-content;
+  max-width: 90vw;
+  padding: 10px 20px;
+  text-align: center;
+  background: #2b2430;
+  color: #fdf1d3;
+  border: 3px solid #e8cd82;
+  border-radius: 40px;
+  transform: translate(-50%, -200%);
+  visibility: hidden;
+  transition: transform 0.4s, visibility 0.4s;
+}
+#achievement.show { transform: translate(-50%, 0); visibility: visible; }
+
+/* floating hearts */
+.heart {
+  position: fixed;
+  z-index: 1150;
+  font-size: 1.6rem;
+  color: #f4a6d0;
+  pointer-events: none;
+  animation: float-up 1.4s ease-out both;
+}
+@keyframes float-up {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+  to { opacity: 0; transform: translate(calc(-50% + var(--x)), -160px) scale(1.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #achievement { transition: none; }
+  .heart { display: none; }
+}

@@ -32,6 +32,13 @@
   <audio id="voice" src="assets/voice.m4a"></audio>
 </aside>
 
+<div class="miss">
+  <button id="missBtn">
+    <img src="assets/missyou.png" alt="source orb: tap to tell me you miss me">
+  </button>
+  <p id="missStatus" aria-live="polite">tap the source orb if you miss me</p>
+</div>
+
 <aside class="scrap scrap-right">
   <p><span class="big">≈3,030 km</span><br>jakarta ♡ ha noi<br></p>
   <div id="map" style="height:180px"></div>
@@ -74,7 +81,8 @@
 </section>
 
     <!-- 4. Quiz -->
-   <section class="paper tilt-left">
+   <div class="quiz-and-book">
+  <section class="paper tilt-left">
   <h2>persuasion check (whoa bg3 reference): how well do you know me?</h2>
   <div class="quiz-row">
     <div>
@@ -86,6 +94,16 @@
   <p id="feedback" aria-live="polite"></p>
   <button id="backBtn" hidden>go back</button>
 </section>
+
+  <aside class="scrap scrapbook">
+    <p>our scrapbook</p>
+    <div id="pages" tabindex="0"></div>
+    <div class="book-nav">
+      <button id="pageBack" aria-label="previous picture">‹</button>
+      <button id="pageNext" aria-label="next picture">›</button>
+    </div>
+  </aside>
+</div>
   </main>
 
   <audio id="music" src="assets/song1.mp3"></audio>

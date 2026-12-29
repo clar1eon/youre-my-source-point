@@ -19,13 +19,39 @@ $("musicBtn").addEventListener("click", () => {
   }
 });
 // Keep the button label matching what the audio is doing
-music.addEventListener("play", () => { $("musicBtn").textContent = "pause music"; });
-music.addEventListener("pause", () => { $("musicBtn").textContent = "play music"; });
+music.addEventListener("play", () => {
+  $("musicBtn").textContent = "pause music";
+  $("musicBtn").classList.add("on");
+});
+music.addEventListener("pause", () => {
+  $("musicBtn").textContent = "play music";
+  $("musicBtn").classList.remove("on");
+});
 
-$("letterBtn").addEventListener("click", () => {
-  const open = $("letter").classList.toggle("open");
+// Focus mode: dim the page and enlarge the letter while it's open
+const letterCard = $("letter").closest("section");
+const dim = document.createElement("div");
+dim.id = "dim";
+document.body.appendChild(dim);
+
+function setLetter(open) {
+  $("letter").classList.toggle("open", open);
+  letterCard.classList.toggle("focused", open);
+  dim.classList.toggle("show", open);
   $("letterBtn").textContent = open ? "fold it back" : "unfold";
   $("letterBtn").setAttribute("aria-expanded", open);
+
+  if (open) {
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    letterCard.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+  }
+}
+
+$("letterBtn").addEventListener("click", () => setLetter(!$("letter").classList.contains("open")));
+// Tapping the dark area or pressing Escape also folds it back
+dim.addEventListener("click", () => setLetter(false));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && $("letter").classList.contains("open")) setLetter(false);
 });
 
 // Edit these! "correct" is the position of the right answer, starting at 0
@@ -164,4 +190,100 @@ $("voice").addEventListener("play", () => {
 $("voice").addEventListener("pause", () => {
   $("voiceBtn").textContent = "play";
   $("voiceBtn").parentElement.classList.remove("playing");
+});
+
+// Edit these: one entry per picture
+const photos = [
+  { file: "assets/photo1.jpg", caption: "us <3" },
+  { file: "assets/photo2.png", caption: "why are you looking down like that" },
+  { file: "assets/photo3.png", caption: "shoutout tarquin" },
+];
+
+photos.forEach((photo) => {
+  const figure = document.createElement("figure");
+  const img = document.createElement("img");
+  img.src = photo.file;
+  img.alt = photo.caption;
+  const caption = document.createElement("figcaption");
+  caption.textContent = photo.caption;
+  figure.append(img, caption);
+  $("pages").appendChild(figure);
+});
+
+const turnPage = (direction) => $("pages").scrollBy({ left: direction * $("pages").clientWidth, behavior: "smooth" });
+$("pageBack").addEventListener("click", () => turnPage(-1));
+$("pageNext").addEventListener("click", () => turnPage(1));
+
+// Source orb: sends a notification through ntfy
+const TOPIC = "player-two-k7q2mx9v4t";
+
+$("missBtn").addEventListener("click", async () => {
+  $("missBtn").disabled = true; // stops repeat taps
+  $("missStatus").textContent = "sending...";
+
+  try {
+    const message = encodeURIComponent("he misses you ♡");
+    await fetch(`https://ntfy.sh/${TOPIC}/publish?message=${message}`, {
+      mode: "no-cors",
+      referrerPolicy: "no-referrer",
+      cache: "no-store",
+    });
+    $("missStatus").textContent = "sent with love ♡";
+  } catch (error) {
+    $("missStatus").textContent = `it didn't send (${error.message})`;
+  }
+
+  setTimeout(() => {
+    $("missBtn").disabled = false;
+    $("missStatus").textContent = "tap if you miss me";
+  }, 10000);
+});
+
+// Achievement pop-ups
+const banner = document.createElement("div");
+banner.id = "achievement";
+banner.setAttribute("role", "status");
+document.body.appendChild(banner);
+
+const unlocked = new Set();
+let bannerTimer;
+
+function unlock(name) {
+  if (unlocked.has(name)) return; // each one only shows once per visit
+  unlocked.add(name);
+  banner.textContent = `🏆 achievement unlocked: ${name}`;
+  banner.classList.add("show");
+  clearTimeout(bannerTimer);
+  bannerTimer = setTimeout(() => banner.classList.remove("show"), 3500);
+}
+
+$("letterBtn").addEventListener("click", () => {
+  if ($("letter").classList.contains("open")) unlock("love letter found");
+});
+$("answers").addEventListener("click", (e) => {
+  if (e.target.tagName === "BUTTON" && current === questions.length) {
+    unlock("persuasion check complete");
+  }
+});
+
+// Heart burst from the orb
+function burstHearts() {
+  const box = $("missBtn").getBoundingClientRect();
+
+  for (let i = 0; i < 12; i++) {
+    const heart = document.createElement("span");
+    heart.className = "heart";
+    heart.textContent = "♥";
+    heart.style.left = `${box.left + box.width / 2}px`;
+    heart.style.top = `${box.top + box.height / 2}px`;
+    heart.style.setProperty("--x", `${Math.random() * 160 - 80}px`);
+    heart.style.animationDelay = `${Math.random() * 0.3}s`;
+    heart.addEventListener("animationend", () => heart.remove());
+    document.body.appendChild(heart);
+  }
+}
+
+$("missBtn").addEventListener("click", () => {
+  burstHearts();
+  unlock("you miss me");
 });

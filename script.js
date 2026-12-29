@@ -361,3 +361,59 @@ $("chalkBtn").addEventListener("click", () => {
   $("chalkBtn").setAttribute("aria-pressed", on);
 });
 $("wipeBtn").addEventListener("click", () => chalk.clearRect(0, 0, board.width, board.height));
+
+// Pixel cat that sits on the music card
+// Edit these lines so they sound like you
+const catLines = [
+  "hi darling ♡",
+  "go drink some water (i should be telling myself this)",
+  "your laugh is sooo cute",
+  "my little baby bird",
+  "i love you, meow",
+];
+
+// X = fur, o = eyes, p = nose, . = empty
+const catPixels = [
+  ".X......X...",
+  ".XX....XX...",
+  ".XXXXXXXX...",
+  ".XoXXXXoX...",
+  ".XXXppXXX...",
+  "..XXXXXX...X",
+  ".XXXXXXXX..X",
+  ".XXXXXXXXXX.",
+  ".XX.XX.XX...",
+];
+const catColors = { X: "#2b2430", o: "#e8cd82", p: "#f4a6d0" };
+const squares = catPixels.flatMap((row, y) =>
+  [...row].map((c, x) => (catColors[c] ? `<rect x="${x}" y="${y}" width="1" height="1" fill="${catColors[c]}"/>` : ""))
+).join("");
+
+const cat = document.createElement("button");
+cat.setAttribute("aria-label", "pet the cat");
+cat.style.cssText = "position:absolute; right:20px; bottom:100%; margin:0; padding:0; background:none; line-height:0;";
+cat.innerHTML = `<svg width="72" height="54" viewBox="0 0 12 9" shape-rendering="crispEdges">${squares}</svg>`;
+
+const bubble = document.createElement("span");
+bubble.setAttribute("aria-live", "polite");
+bubble.style.cssText = "position:absolute; right:96px; bottom:calc(100% + 16px); max-width:55%; padding:2px 12px; background:white; border:2px solid #2b2430; border-radius:12px; font-size:1.1rem;";
+bubble.hidden = true;
+
+$("cover").closest("section").append(cat, bubble);
+
+let catLine = 0;
+let bubbleTimer;
+cat.addEventListener("click", () => {
+  bubble.textContent = catLines[catLine];
+  catLine = (catLine + 1) % catLines.length;
+  bubble.hidden = false;
+  clearTimeout(bubbleTimer);
+  bubbleTimer = setTimeout(() => { bubble.hidden = true; }, 3000);
+
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    cat.animate(
+      [{ transform: "translateY(0)" }, { transform: "translateY(-14px)" }, { transform: "translateY(0)" }],
+      300
+    );
+  }
+});

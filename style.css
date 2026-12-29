@@ -505,3 +505,19 @@ a { color: var(--berry); }
   #achievement { transition: none; }
   .heart { display: none; }
 }
+
+/* chalk board behind everything */
+#chalkboard {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+#chalk-tools {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 20;
+}
+.chalking { touch-action: none; cursor: crosshair; user-select: none; }

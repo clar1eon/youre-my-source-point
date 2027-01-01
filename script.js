@@ -462,3 +462,25 @@ places.forEach((place) => {
   showWeather();
   setInterval(showWeather, 15 * 60 * 1000); // refresh every 15 minutes
 });
+
+// Volume slider for the music
+const volumeLabel = document.createElement("label");
+volumeLabel.style.cssText = "display:block; margin-top:12px;";
+volumeLabel.textContent = "volume ";
+
+const volume = document.createElement("input");
+volume.type = "range";
+volume.min = 0;
+volume.max = 1;
+volume.step = 0.05;
+volume.value = 0.3; // starting volume
+volume.style.cssText = "vertical-align:middle; accent-color:#9c3655;";
+volumeLabel.appendChild(volume);
+$("nextBtn").after(volumeLabel);
+
+music.volume = volume.value;
+volume.addEventListener("input", () => { music.volume = volume.value; });
+
+// keep the music quiet during the voice note, then go back to the slider's level
+$("voice").addEventListener("play", () => { music.volume = volume.value * 0.2; });
+$("voice").addEventListener("pause", () => { music.volume = volume.value; });

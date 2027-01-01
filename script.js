@@ -418,3 +418,47 @@ cat.addEventListener("click", () => {
     );
   }
 });
+
+// Weather for both cities (from open-meteo.com)
+const places = [
+  { name: "me · jakarta", lat: -6.2088, lon: 106.8456 },
+  { name: "you · ha noi", lat: 21.0285, lon: 105.8542 },
+];
+
+const widget = document.createElement("div");
+widget.style.cssText = "display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin:16px auto 80px;";
+document.querySelector("header").after(widget);
+
+// Turn the weather code into an icon and a word
+function describe(code, isDay) {
+  if (code === 0) return [isDay ? "☀️" : "🌙", "clear"];
+  if (code <= 3) return ["☁️", "cloudy"];
+  if (code <= 48) return ["🌫️", "foggy"];
+  if (code >= 95) return ["⛈️", "stormy"];
+  if (code >= 71 && code <= 77) return ["❄️", "snowy"];
+  return ["🌧️", "rainy"];
+}
+
+places.forEach((place) => {
+  const card = document.createElement("div");
+  card.style.cssText = "min-width:170px; padding:10px 16px; text-align:center; background:#fbf7ee; border-radius:6px; box-shadow:3px 5px 0 rgba(0,0,0,0.25);";
+  const sky = document.createElement("div");
+  sky.textContent = "checking the sky...";
+  card.append(place.name, sky);
+  widget.appendChild(card);
+
+  const showWeather = async () => {
+    try {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&current=temperature_2m,weather_code,is_day`;
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(response.status);
+      const { current } = await response.json();
+      const [icon, word] = describe(current.weather_code, current.is_day);
+      sky.textContent = `${icon} ${Math.round(current.temperature_2m)}°C, ${word}`;
+    } catch {
+      sky.textContent = "weather unavailable";
+    }
+  };
+  showWeather();
+  setInterval(showWeather, 15 * 60 * 1000); // refresh every 15 minutes
+});

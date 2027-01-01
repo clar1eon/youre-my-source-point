@@ -426,8 +426,8 @@ const places = [
 ];
 
 const widget = document.createElement("div");
-widget.style.cssText = "display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin:16px auto 80px;";
-document.querySelector("header").after(widget);
+widget.id = "weather";
+document.querySelector(".scrap-right").after(widget);
 
 // Turn the weather code into an icon and a word
 function describe(code, isDay) {

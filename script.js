@@ -196,7 +196,8 @@ $("voice").addEventListener("pause", () => {
 const photos = [
   { file: "assets/photo1.jpg", caption: "us <3" },
   { file: "assets/photo2.png", caption: "why are you looking down like that" },
-  { file: "assets/photo3.png", caption: "shoutout tarquin" },
+  { file: "assets/photo3.png", caption: "shoutout tarquin" }
+  { file: "assets/photo4.png", caption: "you're my peak" },
 ];
 
 photos.forEach((photo) => {

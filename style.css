@@ -525,3 +525,20 @@ a { color: var(--berry); }
 /* tighter header lines, with room for the cat */
 header p { margin: 4px 0; }
 header { margin-bottom: 72px; }
+
+/* messy weather notes under the distance card */
+#weather {
+  width: 230px;
+  margin: 32px auto;
+}
+#weather > div:first-child { transform: rotate(-7deg) translateX(-22px); }
+#weather > div:last-child { transform: rotate(5deg) translateX(26px); margin-top: 6px; }
+
+@media (min-width: 1100px) {
+  #weather {
+    position: absolute;
+    top: 815px;
+    right: calc(50% - 590px);
+    margin: 0;
+  }
+}

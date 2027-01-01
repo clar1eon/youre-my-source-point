@@ -153,7 +153,7 @@ function tick() {
 }
 
 tick();
-setInterval(tick, 1000); // run again every second
+setInterval(tick, 1000); // run again every sec
 
 // Build the map after the note is opened, so it has a size on screen
 $("openBtn").addEventListener("click", () => {
